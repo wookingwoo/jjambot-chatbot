@@ -12,14 +12,14 @@ export const skillRequestSchema = z
     }),
     userRequest: z.object({
       timezone: z.string().optional(),
-      params: z.record(z.string()).optional(),
+      params: z.record(z.string(), z.string()).optional(),
       block: z.object({ id: z.string(), name: z.string() }).optional(),
       utterance: z.string(),
       lang: z.string().nullable().optional(),
       user: z.object({
         id: z.string(),
         type: z.string(),
-        properties: z.record(z.unknown()).optional(),
+        properties: z.record(z.string(), z.unknown()).optional(),
       }),
       callbackUrl: z.string().optional(),
     }),
@@ -29,10 +29,10 @@ export const skillRequestSchema = z
     }),
     action: z.object({
       name: z.string(),
-      clientExtra: z.record(z.unknown()).nullable().optional(),
-      params: z.record(z.string()).default({}),
+      clientExtra: z.record(z.string(), z.unknown()).nullable().optional(),
+      params: z.record(z.string(), z.string()).default({}),
       id: z.string(),
-      detailParams: z.record(z.unknown()).default({}),
+      detailParams: z.record(z.string(), z.unknown()).default({}),
     }),
   })
   .passthrough();
@@ -59,12 +59,12 @@ const quickReplySchema = z
   })
   .passthrough();
 
-const outputSchema = z.record(z.unknown());
+const outputSchema = z.record(z.string(), z.unknown());
 
 const contextValueSchema = z.object({
   name: z.string(),
   lifeSpan: z.number().int(),
-  params: z.record(z.string()).optional(),
+  params: z.record(z.string(), z.string()).optional(),
 });
 
 /**
@@ -83,7 +83,7 @@ export const skillResponseSchema = z.object({
       values: z.array(contextValueSchema),
     })
     .optional(),
-  data: z.record(z.unknown()).optional(),
+  data: z.record(z.string(), z.unknown()).optional(),
   useCallback: z.boolean().optional(),
 });
 
